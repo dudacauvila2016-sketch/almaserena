@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Estúdio de Mockups · Alma Serena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* =========================================================
+   FERRAMENTA (moldura neutra, não faz parte do site)
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 150px; }
+body { margin: 0; background: #121215; color: #E8E8EC; font-family: 'Manrope', system-ui, sans-serif; font-size: 15px; line-height: 1.5; }
+button, input, textarea { font: inherit; color: inherit; }
+img, svg { display: block; max-width: 100%; }
+
+.barra {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(18,18,21,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #2A2A31;
+}
+.barra-in { max-width: 1320px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.barra h1 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.barra h1 span { color: #8C8C99; font-weight: 500; }
+.grupo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.grupo > small { color: #8C8C99; font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-right: 2px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px;
+  border: 1px solid #33333C; border-radius: 999px; background: #1B1B20; cursor: pointer; font-size: 13px; font-weight: 600;
+  transition: border-color .2s, background-color .2s;
+}
+.chip:hover { border-color: #5A5A66; }
+.chip[aria-pressed="true"] { background: #F2F2F5; color: #121215; border-color: #F2F2F5; }
+.amostras { display: inline-flex; }
+.amostras i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #1B1B20; margin-left: -4px; }
+.amostras i:first-child { margin-left: 0; }
+.chip[aria-pressed="true"] .amostras i { border-color: #F2F2F5; }
+.ir-escolhas { margin-left: auto; color: #E9C46A; }
+
+.personalizar { position: relative; }
+.personalizar-painel {
+  position: absolute; top: calc(100% + 10px); left: 0; z-index: 5; width: 300px;
+  background: #1B1B20; border: 1px solid #33333C; border-radius: 14px; padding: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.5);
+  display: none;
+}
+.personalizar.aberto .personalizar-painel { display: block; }
+.cor-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 13px; }
+.cor-linha input[type=color] { width: 44px; height: 30px; border: 1px solid #33333C; border-radius: 8px; background: none; padding: 2px; cursor: pointer; }
+.cor-linha code { color: #8C8C99; font-size: 12px; margin-left: auto; margin-right: 8px; }
+.dica { color: #8C8C99; font-size: 12.5px; margin: 10px 0 0; }
+
+.intro { max-width: 1320px; margin: 0 auto; padding: 34px 20px 8px; }
+.intro h2 { margin: 0 0 6px; font-size: 26px; font-weight: 700; }
+.intro p { margin: 0; color: #A5A5B2; max-width: 760px; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.indice a { font-size: 13px; color: #C9C9D3; text-decoration: none; padding: 6px 12px; border-radius: 999px; background: #1B1B20; border: 1px solid #2A2A31; }
+.indice a:hover { border-color: #5A5A66; }
+.indice a.feito::after { content: " ★"; color: #E9C46A; }
+
+.bloco { max-width: 1320px; margin: 0 auto; padding: 44px 20px 10px; }
+.bloco-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-bottom: 8px; }
+.bloco-cab h3 { margin: 0; font-size: 20px; font-weight: 700; }
+.bloco-cab h3 small { color: #8C8C99; font-weight: 500; font-size: 13px; margin-left: 6px; }
+.abas { display: inline-flex; background: #1B1B20; border: 1px solid #2A2A31; border-radius: 999px; padding: 4px; gap: 2px; }
+.abas button { border: 0; background: none; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; color: #B5B5C0; white-space: nowrap; }
+.abas button:hover { color: #FFF; }
+.abas button[aria-selected="true"] { background: #F2F2F5; color: #121215; }
+.abas button.escolhida::after { content: " ★"; color: #D4A72C; }
+.escolher { min-height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid #E9C46A; background: none; color: #E9C46A; font-weight: 700; font-size: 13px; cursor: pointer; }
+.escolher:hover { background: rgba(233,196,106,.12); }
+.escolher.ativo { background: #E9C46A; color: #121215; }
+.desc { color: #A5A5B2; margin: 0 0 16px; min-height: 22px; font-size: 14px; }
+.desc b { color: #E8E8EC; }
+
+.palco-moldura { transition: max-width .35s ease; max-width: 100%; margin: 0 auto; }
+body.celular .palco-moldura { max-width: 390px; }
+.palco-moldura { border-radius: 16px; overflow: hidden; border: 1px solid #2A2A31; box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }
+body.celular .palco-moldura { border-radius: 34px; border: 8px solid #2A2A31; }
+
+.var-rotulo { display: none; }
+
+/* galeria de miniaturas: 1 clique = escolher */
+.galeria { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+@media (max-width: 900px) { .galeria { grid-template-columns: repeat(2, 1fr); } }
+.opcao {
+  position: relative; display: flex; flex-direction: column; text-align: left; cursor: pointer;
+  background: #1B1B20; border: 2px solid #2A2A31; border-radius: 16px; padding: 8px; color: inherit;
+  transition: border-color .2s, transform .2s, background-color .2s;
+}
+.opcao:hover { border-color: #5A5A66; transform: translateY(-2px); }
+.opcao:focus-visible { outline: 2px solid #E9C46A; outline-offset: 3px; }
+.opcao.vendo { border-color: #8C8C99; }
+.opcao.escolhida { border-color: #E9C46A; background: #241F14; }
+.mini { position: relative; overflow: hidden; border-radius: 10px; background: #0D0B1E; }
+.palco.palco-mini { position: absolute; top: 0; left: 0; transform-origin: 0 0; pointer-events: none; }
+.opcao { min-width: 0; }
+.opcao-txt { padding: 12px 6px 6px; }
+.opcao-txt b { display: block; font-size: 14px; }
+.opcao-txt span { display: block; color: #A5A5B2; font-size: 12.5px; line-height: 1.4; margin-top: 3px; }
+.selo-escolha {
+  position: absolute; top: 16px; left: 16px; z-index: 2; display: none; align-items: center; gap: 6px;
+  background: #E9C46A; color: #121215; font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.5);
+}
+.opcao.escolhida .selo-escolha { display: inline-flex; }
+.dica-clique { position: absolute; top: 16px; right: 16px; z-index: 2; background: rgba(18,18,21,.85); color: #E8E8EC; font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; opacity: 0; transition: opacity .2s; }
+.opcao:hover .dica-clique { opacity: 1; }
+.opcao.escolhida .dica-clique { display: none; }
+.vendo-rotulo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 12px; font-size: 14px; color: #A5A5B2; }
+.vendo-rotulo b { color: #E8E8EC; }
+.desmarcar { border: 0; background: none; color: #8C8C99; text-decoration: underline; cursor: pointer; font-size: 13px; padding: 0; }
+.desmarcar:hover { color: #E8E8EC; }
+
+/* progresso fixo */
+.progresso {
+  position: fixed; right: 20px; bottom: 20px; z-index: 120; display: flex; align-items: center; gap: 12px;
+  background: #F2F2F5; color: #121215; border-radius: 999px; padding: 8px 8px 8px 18px; font-weight: 700; font-size: 14px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.6); text-decoration: none;
+}
+.progresso .barra-p { width: 90px; height: 6px; border-radius: 999px; background: #D5D5DC; overflow: hidden; }
+.progresso .barra-p i { display: block; height: 100%; background: #C99A2E; width: 0; transition: width .3s; }
+.progresso span.ir { background: #121215; color: #F2F2F5; border-radius: 999px; padding: 8px 14px; font-size: 13px; }
+
+.nota { width: 100%; margin-top: 12px; min-height: 46px; resize: vertical; background: #1B1B20; border: 1px solid #2A2A31; border-radius: 12px; padding: 12px 14px; font-size: 14px; color: #E8E8EC; }
+.nota:focus { outline: none; border-color: #5A5A66; }
+
+.resumo { max-width: 1320px; margin: 40px auto 80px; padding: 0 20px; }
+.resumo-caixa { background: #1B1B20; border: 1px solid #2A2A31; border-radius: 18px; padding: 26px; }
+.resumo h3 { margin: 0 0 6px; font-size: 20px; }
+.resumo p { margin: 0 0 16px; color: #A5A5B2; }
+.resumo pre { white-space: pre-wrap; background: #121215; border: 1px solid #2A2A31; border-radius: 12px; padding: 16px; font: 13.5px/1.6 ui-monospace, Consolas, monospace; color: #DADAE2; margin: 0 0 16px; }
+.botao-claro { min-height: 42px; padding: 0 20px; border-radius: 999px; border: 0; background: #F2F2F5; color: #121215; font-weight: 700; cursor: pointer; }
+.botao-claro + .botao-claro { margin-left: 8px; background: #2A2A31; color: #E8E8EC; }
+
+/* =========================================================
+   PALCO: o site (tudo usa os tokens de cor abaixo)
+   ========================================================= */
+:root {
+  --noite: #0D0B1E; --noite-2: #151230; --texto: #EEE8F6; --acento: #D9B97A; --acento-2: #B7A4F2; --sobre-acento: #0D0B1E;
+}
+.palco {
+  --noite-3: color-mix(in srgb, var(--noite-2), var(--texto) 7%);
+  --texto-suave: color-mix(in srgb, var(--texto) 68%, var(--noite));
+  --acento-claro: color-mix(in srgb, var(--acento) 72%, var(--texto));
+  --linha: color-mix(in srgb, var(--acento) 20%, transparent);
+  --linha-forte: color-mix(in srgb, var(--acento) 48%, transparent);
+  --brilho-1: color-mix(in srgb, var(--acento-2) 18%, transparent);
+  --brilho-2: color-mix(in srgb, var(--acento) 10%, transparent);
+  --estrela: color-mix(in srgb, var(--texto) 55%, transparent);
+
+  container: palco / inline-size;
+  position: relative; overflow: hidden;
+  background-color: var(--noite);
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, var(--estrela), transparent),
+    radial-gradient(1px 1px at 140px 80px, var(--estrela), transparent),
+    radial-gradient(1.5px 1.5px at 90px 160px, var(--acento), transparent),
+    radial-gradient(1px 1px at 230px 210px, var(--estrela), transparent);
+  background-size: 300px 260px;
+  color: var(--texto);
+  font-family: 'Manrope', system-ui, sans-serif; font-size: 16.5px; line-height: 1.65;
+  transition: background-color .4s, color .4s;
+}
+.var { display: none; position: relative; }
+.var.ativa { display: block; }
+.palco a { color: inherit; }
+
+/* componentes */
+.p-c { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.p-sec { padding: 84px 0; position: relative; }
+.p-faixa { background: var(--noite-2); }
+.p-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--acento); }
+.p-eyebrow svg { width: 11px; height: 11px; fill: currentColor; }
+.p-h1, .p-h2, .p-h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 300; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.p-h1 em, .p-h2 em, .p-h3 em { font-style: italic; color: var(--acento-claro); }
+.p-h1 { font-size: clamp(40px, 6.2cqi, 74px); line-height: 1.05; }
+.p-h2 { font-size: clamp(32px, 4.4cqi, 50px); line-height: 1.1; }
+.p-h3 { font-size: 23px; line-height: 1.25; font-weight: 400; }
+.p-lead { color: var(--texto-suave); font-size: 17.5px; max-width: 33em; margin: 20px 0 0; }
+.p-suave { color: var(--texto-suave); }
+.p-centro { text-align: center; }
+.p-centro .p-lead { margin-left: auto; margin-right: auto; }
+.p-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.p-centro .p-acoes { justify-content: center; }
+.p-btn, .p-btn2 { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 999px; font-size: 13.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.p-btn { background: var(--acento); color: var(--sobre-acento) !important; }
+.p-btn2 { border: 1px solid var(--linha-forte); color: var(--texto); }
+.p-btn svg, .p-btn2 svg { width: 16px; height: 16px; }
+.p-estrela { fill: var(--acento); }
+.p-cab { max-width: 640px; margin-bottom: 48px; }
+.p-cab.p-centro { margin-left: auto; margin-right: auto; }
+.p-brilho { position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, var(--brilho-1), transparent); }
+
+.p-arco { position: relative; border-radius: 999px 999px 18px 18px; border: 1px solid var(--linha-forte); padding: 9px; }
+.p-arco-in { border-radius: 999px 999px 12px 12px; overflow: hidden; aspect-ratio: 4 / 5.15; background: var(--noite-2); }
+.p-arco-in img { width: 100%; height: 100%; object-fit: cover; }
+.p-ao-vivo { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #E86A7A; box-shadow: 0 0 0 4px rgba(232,106,122,.2); flex-shrink: 0; }
+
+/* ---------- TOPO ---------- */
+.t-info { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 38px; padding-top: 22px; border-top: 1px solid var(--linha); font-size: 14px; color: var(--texto-suave); }
+.t-info span { display: inline-flex; align-items: center; gap: 8px; }
+.t-info svg { width: 10px; height: 10px; fill: var(--acento); }
+.t-nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 32px; max-width: 1120px; margin: 0 auto; }
+.t-logo { display: flex; align-items: center; gap: 10px; font-family: 'Fraunces', serif; font-size: 21px; }
+.t-logo svg { width: 15px; height: 15px; fill: var(--acento); }
+.t-logo small { font-family: 'Manrope'; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--texto-suave); font-weight: 600; }
+.t-links { display: flex; gap: 26px; font-size: 13.5px; color: var(--texto-suave); }
+.t-nav .p-btn { min-height: 40px; padding: 0 18px; font-size: 12px; }
+.t-selo { position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; white-space: nowrap; background: var(--noite-2); border: 1px solid var(--linha-forte); border-radius: 999px; padding: 9px 18px 9px 14px; font-size: 12.5px; color: var(--texto-suave); }
+.t-selo b { color: var(--texto); font-weight: 600; }
+
+.t-atual .p-c { display: grid; grid-template-columns: 1.12fr .88fr; gap: 64px; align-items: center; padding-top: 40px; padding-bottom: 90px; }
+.t-atual .p-arco { max-width: 380px; margin-left: auto; width: 100%; }
+
+.t-a .p-c { text-align: center; padding-top: 30px; padding-bottom: 90px; display: flex; flex-direction: column; align-items: center; }
+.t-a .p-arco { width: 200px; margin-bottom: 40px; padding: 7px; }
+.t-a .p-h1 { max-width: 13em; }
+.t-a .p-lead { margin-left: auto; margin-right: auto; }
+.t-a .p-acoes { justify-content: center; }
+.t-a .t-info { justify-content: center; border-top: 0; padding-top: 0; }
+
+.t-b { display: grid; grid-template-columns: 1.15fr .85fr; min-height: 620px; }
+.t-b .t-b-texto { padding: 40px 56px 70px max(32px, calc((100cqi - 1120px) / 2 + 32px)); display: flex; flex-direction: column; justify-content: center; }
+.t-b .t-b-foto { position: relative; min-height: 420px; }
+.t-b .t-b-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.t-b .t-b-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--noite) 0%, transparent 35%), linear-gradient(0deg, var(--noite) 0%, transparent 30%); }
+.t-b .t-b-foto .t-selo { left: 32px; transform: none; bottom: 32px; z-index: 2; }
+
+.t-c .p-c { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; padding-top: 40px; padding-bottom: 100px; }
+.t-cartas { position: relative; height: 470px; }
+.t-carta { position: absolute; top: 50%; left: 50%; width: 260px; aspect-ratio: 2 / 3.3; border-radius: 16px; border: 1px solid var(--linha-forte); background: var(--noite-2); padding: 9px; }
+.t-carta::before { content: ""; position: absolute; inset: 9px; border: 1px solid var(--linha); border-radius: 10px; }
+.t-carta.verso { background: radial-gradient(circle at 50% 50%, var(--brilho-1), transparent 60%), var(--noite-2); display: grid; place-items: center; }
+.t-carta.verso svg { width: 54px; height: 54px; fill: var(--acento); opacity: .7; }
+.t-carta.v1 { transform: translate(-82%, -50%) rotate(-12deg); }
+.t-carta.v2 { transform: translate(-18%, -50%) rotate(10deg); }
+.t-carta.frente { transform: translate(-50%, -52%); display: flex; flex-direction: column; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
+.t-carta.frente img { flex: 1; min-height: 0; width: 100%; object-fit: cover; border-radius: 9px; position: relative; z-index: 1; }
+.t-carta.frente span { position: relative; z-index: 1; text-align: center; padding: 12px 0 6px; font-family: 'Fraunces', serif; font-style: italic; font-size: 16px; color: var(--acento-claro); }
+
+/* ---------- COMO ACONTECE ---------- */
+.c-atual ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; list-style: none; margin: 0; padding: 0; }
+.c-atual li { position: relative; padding-top: 30px; border-top: 1px solid var(--linha); }
+.c-atual .num { position: absolute; top: -14px; left: 0; background: var(--noite); padding-right: 14px; font-family: 'Fraunces', serif; font-style: italic; font-size: 20px; line-height: 1; color: var(--acento); }
+.c-atual p, .c-a p, .c-b p, .c-c p { margin: 10px 0 0; color: var(--texto-suave); font-size: 15.5px; }
+
+.c-a ol { list-style: none; margin: 0 auto; padding: 0; max-width: 640px; position: relative; }
+.c-a li { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 26px; padding-bottom: 42px; }
+.c-a li:not(:last-child)::before { content: ""; position: absolute; left: 27px; top: 56px; bottom: 0; width: 1px; background: var(--linha-forte); }
+.c-a li:last-child { padding-bottom: 0; }
+.c-a .num { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--linha-forte); background: var(--noite); display: grid; place-items: center; font-family: 'Fraunces', serif; font-style: italic; font-size: 20px; color: var(--acento); position: relative; }
+.c-a li > div { padding-top: 12px; }
+
+.c-b ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; list-style: none; margin: 0; padding: 0; }
+.c-b li { text-align: center; padding: 40px 30px 36px; border: 1px solid var(--linha); border-radius: 22px; background: color-mix(in srgb, var(--noite-2) 70%, transparent); }
+.c-lua { width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 24px; border: 1px solid var(--linha-forte); }
+.c-lua.l1 { box-shadow: inset -16px 0 0 0 var(--acento); }
+.c-lua.l2 { box-shadow: inset -29px 0 0 0 var(--acento); }
+.c-lua.l3 { background: var(--acento); box-shadow: 0 0 40px var(--brilho-1); }
+.c-b small { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--acento); margin-bottom: 10px; }
+
+.c-c .p-c { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; }
+.c-c ol { list-style: none; margin: 0; padding: 0; }
+.c-c li { display: grid; grid-template-columns: 90px 1fr; gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--linha); }
+.c-c li:first-child { padding-top: 0; }
+.c-c .num { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 56px; line-height: .9; color: var(--acento); }
+
+/* ---------- ATENDIMENTOS ---------- */
+.a-atual .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.a-carta { position: relative; display: flex; flex-direction: column; min-height: 330px; padding: 32px 28px 28px; background: linear-gradient(180deg, var(--noite-2), color-mix(in srgb, var(--noite-2) 60%, transparent)); border: 1px solid var(--linha); border-radius: 18px; }
+.a-carta::before { content: ""; position: absolute; inset: 8px; border: 1px solid color-mix(in srgb, var(--acento) 8%, transparent); border-radius: 12px; pointer-events: none; }
+.a-carta.dest { border-color: var(--linha-forte); background: linear-gradient(180deg, var(--noite-3), var(--noite-2)); }
+.a-num { font-family: 'Fraunces', serif; font-style: italic; font-size: 17px; color: var(--acento); display: flex; align-items: center; gap: 12px; }
+.a-num::after { content: ""; flex: 1; height: 1px; background: var(--linha); }
+.a-carta .p-h3 { margin-top: 22px; }
+.a-carta p, .a-desc { margin: 10px 0 0; color: var(--texto-suave); font-size: 15px; }
+.a-desc em, .a-carta p em { font-style: normal; color: var(--acento-2); }
+.a-rod { margin-top: auto; padding-top: 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.a-preco { font-family: 'Fraunces', serif; font-weight: 300; font-size: 38px; line-height: 1; color: var(--acento-claro); white-space: nowrap; }
+.a-preco small { font-family: 'Manrope'; font-size: 13px; font-weight: 500; color: var(--texto-suave); margin-right: 4px; vertical-align: 13px; }
+.a-link { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--linha-forte); color: var(--acento); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.a-link svg { width: 14px; height: 14px; }
+.a-selo { position: absolute; top: -11px; right: 22px; background: var(--acento); color: var(--sobre-acento); font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; }
+
+.a-a .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; max-width: 1000px; margin: 0 auto; }
+.a-a .item { padding: 26px 0; border-bottom: 1px solid var(--linha); }
+.a-a .linha-topo { display: flex; align-items: baseline; gap: 14px; }
+.a-a .linha-topo .p-h3 { font-size: 22px; white-space: nowrap; }
+.a-a .pontos { flex: 1; border-bottom: 1px dotted var(--linha-forte); transform: translateY(-5px); min-width: 20px; }
+.a-a .valor { font-family: 'Fraunces', serif; font-size: 24px; color: var(--acento-claro); white-space: nowrap; }
+.a-a .tag { display: inline-block; margin-left: 8px; font-family: 'Manrope'; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--sobre-acento); background: var(--acento); padding: 3px 8px; border-radius: 999px; vertical-align: 4px; }
+
+.a-b .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.a-b .alta { position: relative; aspect-ratio: 2 / 3.05; border-radius: 20px; border: 1px solid var(--linha-forte); background: radial-gradient(90% 60% at 50% 30%, var(--brilho-1), transparent 70%), var(--noite-2); padding: 30px 26px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.a-b .alta::before { content: ""; position: absolute; inset: 10px; border: 1px solid var(--linha); border-radius: 13px; pointer-events: none; }
+.a-b .alta .a-num { font-size: 15px; }
+.a-b .alta .a-num::after { display: none; }
+.a-b .icone { width: 92px; height: 92px; color: var(--acento); margin: 26px 0 22px; }
+.a-b .alta .a-desc { font-size: 14.5px; }
+.a-b .alta .a-preco { margin-top: auto; font-size: 34px; }
+.a-b .alta .a-link { margin-top: 14px; position: relative; }
+
+.a-c .banner { position: relative; display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items: center; padding: 44px 48px; border-radius: 24px; border: 1px solid var(--linha-forte); background: radial-gradient(70% 120% at 100% 0%, var(--brilho-1), transparent 60%), var(--noite-3); margin-bottom: 22px; overflow: hidden; }
+.a-c .banner .p-h2 { font-size: 40px; }
+.a-c .banner-preco { text-align: right; }
+.a-c .banner-preco .a-preco { font-size: 60px; display: block; margin-bottom: 18px; }
+.a-c .lista { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.a-c .mini { display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; align-items: center; padding: 22px 24px; border: 1px solid var(--linha); border-radius: 16px; background: color-mix(in srgb, var(--noite-2) 70%, transparent); }
+.a-c .mini:last-child { grid-column: 1 / -1; }
+.a-c .mini .p-h3 { font-size: 20px; }
+.a-c .mini .a-desc { grid-column: 1; margin: 0; font-size: 14.5px; }
+.a-c .mini .a-preco { font-size: 28px; grid-row: 1 / span 2; grid-column: 2; }
+
+/* ---------- SOBRE ---------- */
+.s-atual .p-c { display: grid; grid-template-columns: .82fr 1.18fr; gap: 80px; align-items: center; }
+.s-atual .p-arco { max-width: 360px; }
+.s-txt p { color: var(--texto-suave); margin: 16px 0 0; }
+.s-txt p:first-of-type { margin-top: 24px; }
+.s-ass { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 28px; color: var(--acento-claro) !important; margin-top: 26px !important; }
+.p-arco-in img.retrato { object-position: 50% 30%; }
+
+.s-a .citacao { font-family: 'Fraunces', serif; font-weight: 300; font-style: italic; font-size: clamp(30px, 4.6cqi, 52px); line-height: 1.18; text-align: center; max-width: 18em; margin: 0 auto; text-wrap: balance; }
+.s-a .citacao::before { content: "“"; display: block; font-size: 90px; line-height: .6; color: var(--acento); margin-bottom: 18px; font-style: normal; }
+.s-a .autora { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 36px 0 56px; }
+.s-a .autora img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; border: 1px solid var(--linha-forte); padding: 3px; }
+.s-a .autora b { display: block; font-family: 'Fraunces', serif; font-weight: 400; font-size: 19px; }
+.s-a .autora span { color: var(--texto-suave); font-size: 13.5px; }
+.s-a .colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; max-width: 920px; margin: 0 auto; padding-top: 44px; border-top: 1px solid var(--linha); }
+.s-a .colunas p { margin: 0; color: var(--texto-suave); }
+
+.s-b .p-c { display: grid; grid-template-columns: 1.2fr .8fr; gap: 72px; align-items: center; }
+.s-b .p-arco { max-width: 340px; margin-left: auto; }
+.s-valores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; }
+.s-valor { padding: 18px 18px 16px; border: 1px solid var(--linha); border-radius: 14px; background: color-mix(in srgb, var(--noite-2) 70%, transparent); }
+.s-valor svg { width: 14px; height: 14px; fill: var(--acento); margin-bottom: 10px; }
+.s-valor b { display: block; font-family: 'Fraunces', serif; font-weight: 400; font-size: 18px; }
+.s-valor span { font-size: 13.5px; color: var(--texto-suave); line-height: 1.45; display: block; margin-top: 4px; }
+
+.s-c .p-c { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; }
+.s-c .foto { grid-column: 1 / span 6; grid-row: 1; aspect-ratio: 4 / 4.6; border-radius: 22px; overflow: hidden; border: 1px solid var(--linha); }
+.s-c .foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.s-c .cartao { grid-column: 6 / span 7; grid-row: 1; position: relative; z-index: 2; background: var(--noite-2); border: 1px solid var(--linha-forte); border-radius: 22px; padding: 48px 46px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.7); }
+
+/* ---------- LIVES ---------- */
+.l-caixa { border: 1px solid var(--linha-forte); border-radius: 26px; padding: 60px; background: radial-gradient(60% 90% at 100% 0%, var(--brilho-1), transparent 60%), radial-gradient(50% 80% at 0% 100%, var(--brilho-2), transparent 60%), var(--noite-2); }
+.l-atual .l-caixa { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.l-agenda { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.l-agenda li { display: grid; grid-template-columns: 100px 1fr auto; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 14px; background: color-mix(in srgb, var(--noite) 55%, transparent); border: 1px solid var(--linha); }
+.l-dia { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--acento); }
+.l-tema { font-family: 'Fraunces', serif; font-size: 19px; }
+.l-hora { font-size: 13.5px; color: var(--texto-suave); }
+
+.l-a .semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin: 44px 0 36px; }
+.l-a .d { border: 1px solid var(--linha); border-radius: 16px; padding: 18px 10px; text-align: center; min-height: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: .5; }
+.l-a .d b { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--texto-suave); }
+.l-a .d.on { opacity: 1; border-color: var(--linha-forte); background: radial-gradient(100% 70% at 50% 0%, var(--brilho-1), transparent 70%), var(--noite-2); }
+.l-a .d.on b { color: var(--acento); }
+.l-a .d .h { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 300; }
+.l-a .d .tm { font-size: 13px; color: var(--texto-suave); line-height: 1.35; }
+.l-a .d .p-ao-vivo { margin-top: auto; }
+
+.l-b .p-c { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+.l-cel { width: 270px; margin: 0 auto; aspect-ratio: 9 / 18.5; border-radius: 40px; border: 1px solid var(--linha-forte); background: #000; padding: 9px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), 0 0 80px var(--brilho-1); }
+.l-tela { position: relative; width: 100%; height: 100%; border-radius: 32px; overflow: hidden; }
+.l-tela img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+.l-tela::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35), transparent 25%, transparent 55%, rgba(0,0,0,.75)); }
+.l-tela .topo { position: absolute; top: 18px; left: 16px; right: 16px; z-index: 2; display: flex; align-items: center; gap: 8px; font-size: 12px; color: #fff; font-weight: 600; }
+.l-tela .topo .badge { background: #E5484D; color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 10.5px; letter-spacing: .08em; }
+.l-tela .base { position: absolute; left: 16px; right: 16px; bottom: 22px; z-index: 2; color: #fff; }
+.l-tela .base b { display: block; font-size: 14px; }
+.l-tela .base span { font-size: 12px; opacity: .85; }
+.l-tela .msg { display: block; margin-top: 8px; font-size: 12px; background: rgba(255,255,255,.14); border-radius: 12px; padding: 6px 10px; width: fit-content; }
+
+.l-c .fx { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 32px; padding: 30px 38px; border: 1px solid var(--linha-forte); border-radius: 999px; background: var(--noite-2); }
+.l-c .fx-txt { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.l-c .fx-txt .p-h3 { font-size: 26px; }
+.l-c .fx-txt span { color: var(--texto-suave); font-size: 15px; }
+.l-c .temas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; margin-top: 22px; font-size: 14px; color: var(--texto-suave); }
+.l-c .temas b { color: var(--acento); font-weight: 600; letter-spacing: .12em; font-size: 12px; text-transform: uppercase; margin-right: 6px; }
+
+/* ---------- DÚVIDAS ---------- */
+.d-acc { max-width: 760px; margin: 0 auto; }
+.d-acc details { border-bottom: 1px solid var(--linha); }
+.d-acc details:first-child { border-top: 1px solid var(--linha); }
+.d-acc summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 0; cursor: pointer; list-style: none; font-family: 'Fraunces', serif; font-size: 20px; }
+.d-acc summary::-webkit-details-marker { display: none; }
+.d-cruz { width: 32px; height: 32px; flex-shrink: 0; border: 1px solid var(--linha-forte); border-radius: 50%; padding: 8px; color: var(--acento); transition: transform .3s; }
+.d-acc details[open] .d-cruz { transform: rotate(45deg); }
+.d-acc p { margin: 0; padding: 0 50px 24px 0; color: var(--texto-suave); }
+
+.d-a .p-c { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: start; }
+.d-a .d-acc { max-width: none; }
+
+.d-b .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.d-b .q { padding: 28px 30px; border: 1px solid var(--linha); border-radius: 18px; background: color-mix(in srgb, var(--noite) 50%, transparent); }
+.d-b .q .p-h3 { font-size: 20px; display: flex; gap: 12px; }
+.d-b .q .p-h3 svg { width: 13px; height: 13px; fill: var(--acento); flex-shrink: 0; margin-top: 8px; }
+.d-b .q p { margin: 10px 0 0 25px; color: var(--texto-suave); font-size: 15px; }
+
+.d-c .chat { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.d-c .b { max-width: 78%; padding: 14px 18px; border-radius: 20px; font-size: 15.5px; line-height: 1.5; }
+.d-c .b.cli { align-self: flex-end; background: var(--noite-3); border: 1px solid var(--linha); border-bottom-right-radius: 6px; font-weight: 600; }
+.d-c .lado { display: flex; align-items: flex-end; gap: 10px; max-width: 84%; }
+.d-c .lado img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; flex-shrink: 0; border: 1px solid var(--linha-forte); }
+.d-c .b.duda { max-width: none; background: color-mix(in srgb, var(--acento-2) 10%, var(--noite-2)); border: 1px solid var(--linha-forte); border-bottom-left-radius: 6px; color: var(--texto); }
+.d-c .b.duda small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--acento); margin-bottom: 4px; }
+
+/* ---------- CONVITE ---------- */
+.v-atual .estrela-g, .v-c .estrela-g { width: 32px; height: 32px; fill: var(--acento); margin: 0 auto 26px; }
+.v-atual .p-h2 { max-width: 13em; margin: 0 auto; font-size: clamp(34px, 5cqi, 58px); }
+
+.v-a .cartao { display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: center; padding: 48px; border: 1px solid var(--linha-forte); border-radius: 28px; background: radial-gradient(60% 100% at 0% 0%, var(--brilho-1), transparent 60%), var(--noite-2); }
+.v-a .p-arco { padding: 7px; }
+
+.v-b { background: var(--acento); color: var(--sobre-acento); }
+.v-b .p-h2 { color: var(--sobre-acento); font-size: clamp(34px, 5cqi, 58px); max-width: 13em; margin: 0 auto; }
+.v-b .p-h2 em { color: var(--sobre-acento); }
+.v-b .p-lead { color: color-mix(in srgb, var(--sobre-acento) 75%, var(--acento)); }
+.v-b .p-btn { background: var(--sobre-acento); color: var(--acento) !important; }
+.v-b .p-btn2 { border-color: color-mix(in srgb, var(--sobre-acento) 40%, transparent); color: var(--sobre-acento); }
+.v-b .estrela-g { width: 32px; height: 32px; fill: var(--sobre-acento); margin: 0 auto 26px; }
+
+.v-c .carta { position: relative; max-width: 480px; margin: 0 auto; text-align: center; padding: 60px 44px 52px; border-radius: 26px; border: 1px solid var(--linha-forte); background: radial-gradient(90% 60% at 50% 0%, var(--brilho-1), transparent 70%), var(--noite-2); }
+.v-c .carta::before { content: ""; position: absolute; inset: 12px; border: 1px solid var(--linha); border-radius: 18px; pointer-events: none; }
+.v-c .carta .p-h2 { font-size: 36px; }
+.v-c .carta .p-lead { font-size: 16px; }
+.v-c .carta .p-acoes { flex-direction: column; position: relative; }
+.v-c .num-carta { font-family: 'Fraunces', serif; font-style: italic; color: var(--acento); font-size: 15px; letter-spacing: .1em; margin-top: 30px; position: relative; }
+
+/* ---------- CELULAR (container query) ---------- */
+@container palco (max-width: 760px) {
+  .p-c { padding: 0 20px; }
+  .p-sec { padding: 64px 0; }
+  .t-links { display: none; }
+  .t-nav { padding: 16px 20px; }
+  .t-logo small { display: none; }
+  .p-acoes .p-btn, .p-acoes .p-btn2 { flex: 1 1 100%; }
+  .t-atual .p-c, .t-c .p-c, .s-atual .p-c, .s-b .p-c, .l-atual .l-caixa, .l-b .p-c, .c-c .p-c, .d-a .p-c, .v-a .cartao, .a-c .banner { grid-template-columns: 1fr; gap: 40px; }
+  .t-atual .p-arco { order: -1; max-width: 250px; margin: 0 auto 10px; }
+  .t-b { grid-template-columns: 1fr; }
+  .t-b .t-b-foto { order: -1; min-height: 360px; }
+  .t-b .t-b-foto::after { background: linear-gradient(0deg, var(--noite) 0%, transparent 45%); }
+  .t-b .t-b-texto { padding: 0 20px 60px; }
+  .t-b .t-b-foto .t-selo { left: 20px; bottom: 20px; }
+  .t-cartas { height: 380px; order: -1; }
+  .t-carta { width: 200px; }
+  .c-atual ol, .c-b ol { grid-template-columns: 1fr; gap: 40px; }
+  .c-b ol { gap: 16px; }
+  .a-atual .grade, .a-b .grade, .a-c .lista, .a-a .menu, .d-b .grade, .s-valores, .s-a .colunas { grid-template-columns: 1fr; }
+  .a-carta { min-height: 0; }
+  .a-b .alta { aspect-ratio: auto; min-height: 400px; }
+  .a-a .linha-topo .p-h3 { white-space: normal; }
+  .a-c .banner { padding: 32px 26px; }
+  .a-c .banner-preco { text-align: left; }
+  .s-atual .p-arco, .s-b .p-arco { max-width: 280px; margin: 0 auto; }
+  .s-b .p-arco { order: -1; }
+  .s-a .colunas { gap: 18px; }
+  .s-c .p-c { display: block; }
+  .s-c .cartao { margin: -60px 12px 0; padding: 32px 26px; }
+  .l-caixa { padding: 34px 24px; }
+  .l-agenda li { grid-template-columns: 1fr auto; gap: 2px 10px; }
+  .l-dia { grid-column: 1 / -1; }
+  .l-a .semana { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .l-a .d { min-height: 0; padding: 12px 2px; border-radius: 10px; }
+  .l-a .d .h, .l-a .d .tm { display: none; }
+  .l-a .d b { font-size: 10px; letter-spacing: .06em; }
+  .l-c .fx { border-radius: 24px; padding: 26px 24px; }
+  .d-acc p { padding-right: 0; }
+  .d-c .b { max-width: 90%; }
+  .d-c .lado { max-width: 95%; }
+  .v-a .cartao { padding: 32px 24px; }
+  .v-a .p-arco { max-width: 220px; margin: 0 auto; }
+  .v-c .carta { padding: 48px 28px 42px; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="estrela" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></symbol>
+  <symbol id="seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 20.4l1.3-4.2A8.2 8.2 0 1 1 8 19.2Z"/><path d="M9 9.4c0 3 2.6 5.6 5.6 5.6.7 0 1.2-.5 1.2-1.2l-1.7-.8-.9 1a6 6 0 0 1-2.6-2.6l1-.9-.8-1.7c-.7 0-1.8.9-1.8 1.6Z"/></g></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.1 6.9h.01"/></g></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5v11.25a3.75 3.75 0 1 1-3.75-3.75"/><path d="M14 3.5c.4 2.7 2.4 4.7 5.2 5"/></g></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- ================= BARRA DE FERRAMENTAS ================= -->
+<div class="barra">
+  <div class="barra-in">
+    <h1>Estúdio <span>· Alma Serena</span></h1>
+
+    <div class="grupo" id="paletas">
+      <small>Cores</small>
+    </div>
+
+    <div class="grupo personalizar" id="personalizar">
+      <button class="chip" id="btn-personalizar" aria-expanded="false">🎨 Personalizar</button>
+      <div class="personalizar-painel" id="painel-cores"></div>
+    </div>
+
+    <div class="grupo">
+      <small>Tela</small>
+      <button class="chip" data-tela="pc" aria-pressed="true">Computador</button>
+      <button class="chip" data-tela="cel" aria-pressed="false">Celular</button>
+    </div>
+
+    <a class="chip ir-escolhas" href="#resumo" style="text-decoration:none">★ Minhas escolhas</a>
+  </div>
+</div>
+
+<div class="intro">
+  <h2>Escolha parte por parte</h2>
+  <p>Cada parte do site mostra 4 miniaturas: a <b>Atual</b> e as opções <b>A</b>, <b>B</b> e <b>C</b>. <b>Clique na que você gostar: pronto, ela está escolhida</b> e aparece grande logo abaixo para você conferir. Mudou de ideia? É só clicar em outra. Teste as cores lá em cima e veja no celular. No fim aparece o resumo para copiar e colar para mim.</p>
+  <nav class="indice" id="indice"></nav>
+</div>
+
+<!-- ================= TOPO ================= -->
+<section class="bloco" data-bloco="topo" data-nome="Topo (primeira tela)">
+  <div class="palco-moldura"><div class="palco">
+
+    <div class="var" data-v="atual" data-titulo="Atual" data-desc="<b>Atual:</b> texto à esquerda, foto em arco à direita com o selo das lives.">
+      <div class="var-rotulo">Atual</div>
+      <div class="t-atual">
+        <nav class="t-nav"><span class="t-logo"><svg><use href="#estrela"/></svg>Alma Serena <small>by Duda</small></span><span class="t-links"><span>A consulta</span><span>Atendimentos</span><span>Sobre mim</span><span>Dúvidas</span></span><span class="p-btn">Agendar</span></nav>
+        <div class="p-brilho" style="width:800px;height:800px;top:-300px;right:-250px"></div>
+        <div class="p-c">
+          <div>
+            <p class="p-eyebrow"><svg><use href="#estrela"/></svg> Tarot · Reiki · Online</p>
+            <h1 class="p-h1">Clareza para o que você <em>já pressente</em>.</h1>
+            <p class="p-lead">Leituras de tarot conduzidas com escuta, sem previsões assustadoras e sem julgamento. Você sai da consulta enxergando o próprio caminho com mais calma.</p>
+            <div class="p-acoes"><span class="p-btn"><svg><use href="#i-zap"/></svg> Agendar minha leitura</span><span class="p-btn2">Ver atendimentos</span></div>
+            <div class="t-info"><span><svg><use href="#estrela"/></svg> A partir de R$ 50</span><span><svg><use href="#estrela"/></svg> Online, por vídeo, para todo o Brasil</span></div>
+          </div>
+          <div class="p-arco">
+            <div class="p-arco-in"><img src="../fotos/duda-cartas.jpg" alt=""></div>
+            <span class="t-selo"><span class="p-ao-vivo"></span> Ao vivo no TikTok · <b>seg, qua e sex, 18h</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="var" data-v="A" data-titulo="Centralizado" data-desc="<b>A · Centralizado:</b> foto pequena em arco no alto, tudo centralizado. Mais calmo e editorial, o texto ganha protagonismo.">
+      <div class="var-rotulo">Opção A · Centralizado</div>
+      <div class="t-a">
+        <nav class="t-nav"><span class="t-logo"><svg><use href="#estrela"/></svg>Alma Serena <small>by Duda</small></span><span class="t-links"><span>A consulta</span><span>Atendimentos</span><span>Sobre mim</span><span>Dúvidas</span></span><span class="p-btn">Agendar</span></nav>
+        <div class="p-brilho" style="width:900px;height:900px;top:-420px;left:50%;margin-left:-450px"></div>
+        <div class="p-c">
+          <div class="p-arco"><div class="p-arco-in"><img src="../fotos/duda-cartas.jpg" alt=""></div></div>
+          <p class="p-eyebrow"><svg><use href="#estrela"/></svg> Tarot · Reiki · Online</p>
+          <h1 class="p-h1">Clareza para o que você <em>já pressente</em>.</h1>
+          <p class="p-lead">Leituras de tarot conduzidas com escuta, sem previsões assustadoras e sem julgamento.</p>
+          <div class="p-acoes"><span class="p-btn"><svg><use href="#i-zap"/></svg> Agendar minha leitura</span><span class="p-btn2">Ver atendimentos</span></div>
+          <div class="t-info"><span><svg><use href="#estrela"/></svg> A partir de R$ 50</span><span><svg><use href="#estrela"/></svg> Online para todo o Brasil</span><span><span class="p-ao-vivo"></span> Ao vivo seg, qua e sex, 18h</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="var" data-v="B" data-titulo="Tela dividida" data-desc="<b>B · Tela dividida:</b> metade texto, metade foto até a borda, que se dissolve no fundo. Visual de revista, com mais impacto e mais presença sua.">
+      <div class="var-rotulo">Opção B · Tela dividida</div>
+      <nav class="t-nav" style="position:relative;z-index:2"><span class="t-logo"><svg><use href="#estrela"/></svg>Alma Serena <small>by Duda</small></span><span class="t-links"><span>A consulta</span><span>Atendimentos</span><span>Sobre mim</span><span>Dúvidas</span></span><span class="p-btn">Agendar</span></nav>
+      <div class="t-b">
+        <div class="t-b-texto">
+          <p class="p-eyebrow"><svg><use href="#estrela"/></svg> Tarot · Reiki · Online</p>
+          <h1 class="p-h1">Clareza para o que você <em>já pressente</em>.</h1>
+          <p class="p-lead">Leituras de tarot conduzidas com escuta, sem previsões assustadoras e sem julgamento. Você sai da consulta enxergando o próprio caminho com mais calma.</p>
+          <div class="p-acoes"><span class="p-btn"><svg><use href="#i-zap"/></svg> Agendar minha leitura</span><span class="p-btn2">Ver atendimentos</span></div>
+          <div class="t-info"><span><svg><use href="#estrela"/></svg> A partir de R$ 50</span><span><svg><use href="#estrela"/></svg> Online para todo o Brasil</span></div>
+        </div>
+        <div class="t-b-foto">
+          <img src="../fotos/duda-cartas.jpg" alt="">
+          <span class="t-selo"><span class="p-ao-vivo"></span> Ao vivo no TikTok · <b>seg, qua e sex, 18h</b></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="var" data-v="C" data-titulo="Carta de tarot" data-desc="<b>C · Carta de tarot:</b> a sua foto vira a carta da frente (“XVII · A Estrela”), com duas cartas viradas atrás. É a opção mais lúdica e mística.">
+      <div class="var-rotulo">Opção C · Carta de tarot</div>
+      <div class="t-c">
+        <nav class="t-nav"><span class="t-logo"><svg><use href="#estrela"/></svg>Alma Serena <small>by Duda</small></span><span class="t-links"><span>A consulta</span><span>Atendimentos</span><span>Sobre mim</span><span>Dúvidas</span></span><span class="p-btn">Agendar</span></nav>
+        <div class="p-brilho" style="width:800px;height:800px;top:-200px;right:-200px"></div>
+        <div class="p-c">
+          <div>
+            <p class="p-eyebrow"><svg><use href="#estrela"/></svg> Tarot · Reiki · Online</p>
+            <h1 class="p-h1">Clareza para o que você <em>já pressente</em>.</h1>
+            <p class="p-lead">Leituras de tarot conduzidas com escuta, sem previsões assustadoras e sem julgamento. Você sai da consulta enxergando o próprio caminho com mais calma.</p>
+            <div class="p-acoes"><span class="p-btn"><svg><use href="#i-zap"/></svg> Agendar minha leitura</span><span class="p-btn2">Ver atendimentos</span></div>
+            <div class="t-info"><span><svg><use href="#estrela"/></svg> A partir de R$ 50</span><span><span class="p-ao-vivo"></span> Ao vivo seg, qua e sex, 18h</span></div>
+          </div>
+          <div class="t-cartas">
+            <div class="t-carta verso v1"><svg><use href="#estrela"/></svg></div>
+            <div class="t-carta verso v2"><svg><use href="#estrela"/></svg></div>
+            <div class="t-carta frente"><img src="../fotos/duda-cartas.jpg" alt=""><span>XVII · A Estrela</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div></div>
+</section>
+
+<!-- ================= COMO ACONTECE ================= -->
+<section class="bloco" data-bloco="como" data-nome="Como acontece a consulta">
+  <div class="palco-moldura"><div class="palco">
+
+    <div class="var" data-v="atual" data-titulo="Atual" data-desc="<b>Atual:</b> três colunas com numerais romanos sobre uma linha fina.">
+      <div class="var-rotulo">Atual</div>
+      <div class="p-sec c-atual"><div class="p-c">
+        <div class="p-cab"><p class="p-eyebrow"><svg><use href="#estrela"/></svg> A consulta</p><h2 class="p-h2">Como acontece, do primeiro <em>oi</em> à leitura</h2></div>
+        <ol>
+          <li><span class="num">I</span><h3 class="p-h3">Você me escreve</h3><p>Me manda uma mensagem contando em poucas linhas o que está te movendo. A partir daí escolhemos juntas o atendimento e o horário.</p></li>
+          <li><span class="num">II</span><h3 class="p-h3">Nos encontramos</h3><p>Online, por chamada de vídeo, de onde você estiver. Você fala, eu escuto, e as cartas entram para organizar o que já está aí.</p></li>
+          <li><span class="num">III</span><h3 class="p-h3">Você sai com clareza</h3><p>Com mais calma para olhar o que pede atenção agora e o que ainda depende de uma escolha sua.</p></li>
+        </ol>
+      </div></div>
+    </div>
+
+    <div class="var" data-v="A" data-titulo="Linha do tempo" data-desc="<b>A · Linha do tempo:</b> passos na vertical, ligados por uma linha, como um caminho. Lê bem no celular.">
+      <div class="var-rotulo">Opção A · Linha do tempo</div>
+      <div class="p-sec c-a"><div class="p-c">
+        <div class="p-cab p-centro"><p class="p-eyebrow"><svg><use href="#estrela"/></svg> A consulta</p><h2 class="p-h2">Como acontece, do primeiro <em>oi</em> à leitura</h2></div>
+        <ol>
+          <li><span class="num">I</span><div><h3 class="p-h3">Você me escreve</h3><p>Me manda uma mensagem contando em poucas linhas o que está te movendo. A partir daí escolhemos juntas o atendimento e o horário.</p></div></li>
+          <li><span class="num">II</span><div><h3 class="p-h3">Nos encontramos</h3><p>Online, por chamada de vídeo, de onde você estiver. Você fala, eu escuto, e as cartas entram para organizar o que já está aí.</p></div></li>
+          <li><span class="num">III</span><div><h3 class="p-h3">Você sai com clareza</h3><p>Com mais calma para olhar o que pede atenção agora e o que ainda depende de uma escolha sua.</p></div></li>
+        </ol>
+      </div></div>
+    </div>
+
+    <div class="var" data-v="B" data-titulo="Fases da lua" data-desc="<b>B · Fases da lua:</b> cada passo é uma lua (crescente, meia, cheia), como se a clareza fosse aumentando. Em cartões.">
+      <div class="var-rotulo">Opção B · Fases da lua</div>
+      <div class="p-sec c-b"><div class="p-c">
+        <div class="p-cab p-centro"><p class="p-eyebrow"><svg><use href="#estrela"/></svg> A consulta</p><h2 class="p-h2">Como acontece, do primeiro <em>oi</em> à leitura</h2></div>
+        <ol>
+          <li><div class="c-lua l1"></div><small>Primeiro passo</small><h3 class="p-h3">Você me escreve</h3><p>Me manda uma mensagem contando em poucas linhas o que está te movendo. Escolhemos juntas o atendimento e o horário.</p></li>
+          <li><div class="c-lua l2"></div><small>Segundo passo</small><h3 class="p-h3">Nos encontramos</h3><p>Online, por chamada de vídeo, de onde você estiver. Você fala, eu escuto, e as cartas organizam o que já está aí.</p></li>
+          <li><div class="c-lua l3"></div><small>Terceiro passo</small><h3 class="p-h3">Você sai com clareza</h3><p>Com mais calma para olhar o que pede atenção agora e o que ainda depende de uma escolha sua.</p></li>
+        </ol>
+      </div></div>
+    </div>
+
+    <div class="var" data-v="C" data-titulo="Título + lista" data-desc="<b>C · Título + lista:</b> título e botão de agendar à esquerda, passos com números grandes à direita. Já leva direto para a ação.">
+      <div class="var-rotulo">Opção C · Título + lista</div>
+      <div class="p-sec c-c"><div class="p-c">
+        <div>
+          <p class="p-eyebrow"><svg><use href="#estrela"/></svg> A consulta</p>
+          <h2 class="p-h2">Como acontece, do primeiro <em>oi</em> à leitura</h2>
+          <p class="p-lead">Simples e sem pressa. Você não precisa saber o que perguntar: a gente chega lá junto.</p>
+          <div class="p-acoes"><span class="p-btn"><svg><use href="#i-zap"/></svg> Mandar mensagem</span></div>
+        </div>
+        <ol>
+          <li><span class="num">01</span><div><h3 class="p-h3">Você me escreve</h3><p>Me manda uma mensagem contando em poucas linhas o que está te movendo. A partir daí escolhemos juntas o atendimento e o horário.</p></div></li>
+          <li><span class="num">02</span><div><h3 class="p-h3">Nos encontramos</h3><p>Online, por chamada de vídeo, de onde você estiver. Você fala, eu escuto, e as cartas entram para organizar o que já está aí.</p></div></li>
+          <li><span class="num">03</span><div><h3 class="p-h3">Você sai com clareza</h3><p>Com mais calma para olhar o que pede atenção agora e o que ainda depende de uma escolha sua.</p></div></li>
+        </ol>
+      </div></div>
+    </div>
+
+  </div></div>
+</section>
+
+<!-- ================= ATENDIMENTOS ================= -->
+<section class="bloco" data-bloco="atend" data-nome="Atendimentos">
+  <div class="palco-moldura"><div class="palco">
+    <div class="var" data-v="atual" data-titulo="Atual" data-desc="<b>Atual:</b> grade de 6 cartões (3 por linha), com numeral romano e o Mapa 2027 em destaque."><div class="var-rotulo">Atual</div><div class="p-sec p-faixa a-atual"><div class="p-c" id="a-atual"></div></div></div>
+    <div class="var" data-v="A" data-titulo="Cardápio" data-desc="<b>A · Cardápio:</b> lista elegante em duas colunas, com nome · · · preço, como o menu de um lugar especial. É a opção mais limpa e a mais fácil de comparar preços."><div class="var-rotulo">Opção A · Cardápio</div><div class="p-sec p-faixa a-a"><div class="p-c" id="a-a"></div></div></div>
+    <div class="var" data-v="B" data-titulo="Cartas altas" data-desc="<b>B · Cartas altas:</b> cada atendimento é uma carta de tarot vertical, com um símbolo desenhado. É a opção mais mística e visual."><div class="var-rotulo">Opção B · Cartas altas</div><div class="p-sec p-faixa a-b"><div class="p-c" id="a-b"></div></div></div>
+    <div class="var" data-v="C" data-titulo="Destaque + lista" data-desc="<b>C · Destaque + lista:</b> o Mapa 2027 ganha um banner grande (produto da estação) e os outros cinco ficam compactos embaixo. Bom para vender o sazonal."><div class="var-rotulo">Opção C · Destaque + lista</div><div class="p-sec p-faixa a-c"><div class="p-c" id="a-c"></div></div></div>
+  </div></div>
+</section>
+
+<!-- ================= SOBRE ================= -->
+<section class="bloco" data-bloco="sobre" data-nome="Sobre mim">
+  <div class="palco-moldura"><div class="palco">
+
+    <div class="var" data-v="atual" data-titulo="Atual" data-desc="<b>Atual:</b> foto do ensaio em arco à esquerda, texto à direita e assinatura.">
+      <div class="var-rotulo">Atual</div>
+      <div class="p-sec s-atual"><div class="p-c">
+        <div class="p-arco"><div class="p-arco-in"><img class="retrato" src="../fotos/duda-retrato.jpg" alt=""></div></div>
+        <div class="s-txt">
+          <p class="p-eyebrow"><svg><use href="#estrela"/></svg> Sobre mim</p>
+          <h2 class="p-h2">Prazer, eu sou a <em>Duda</em></h2>
+          <p>Leio tarot porque acredito que ninguém precisa atravessar sozinho as perguntas difíceis. Aquelas que a gente adia, repete para si mesma de madrugada e não sabe bem para quem levar.</p>
+          <p>A leitura não entrega destinos fechados. Ela devolve o que a pressa e o medo esconderam: o que você já sabia, o que está pesando de verdade e o que ainda depende de uma escolha sua.</p>
+          <p>Atendo online, por vídeo, para todo o Brasil. O que você me contar fica entre nós, sempre.</p>
+          <p class="s-ass">Duda Cauvila</p>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="var" data-v="A" data-titulo="Citação" data-desc="<b>A · Citação:</b> abre com a sua frase em letras grandes, foto pequena redonda como assinatura e o texto em duas colunas. Emocional, foco na mensagem.">
+      <div class="var-rotulo">Opção A · Citação</div>
+      <div class="p-sec s-a"><div class="p-c">
+        <p class="citacao">Ninguém precisa atravessar sozinho as <em style="color:var(--acento-claro)">perguntas difíceis</em>.</p>
+        <div class="autora"><img src="../fotos/duda-retrato.jpg" alt=""><div><b>Duda Cauvila</b><span>Tarot e Reiki · Alma Serena</span></div></div>
+        <div class="colunas">
+          <p>Leio tarot por causa daquelas perguntas que a gente adia, repete para si mesma de madrugada e não sabe bem para quem levar. A leitura não entrega destinos fechados.</p>
+          <p>Ela devolve o que a pressa e o medo esconderam: o que você já sabia, o que está pesando de verdade e o que ainda depende de uma escolha sua. Atendo online, para todo o Brasil.</p>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="var" data-v="B" data-titulo="Com valores" data-desc="<b>B · Com valores:</b> texto mais curto à esquerda, foto à direita e três cartões com o que define o seu atendimento (escuta, sem julgamento, sigilo).">
+      <div class="var-rotulo">Opção B · Com valores</div>
+      <div class="p-sec s-b"><div class="p-c">
+        <div class="s-txt">
+          <p class="p-eyebrow"><svg><use href="#estrela"/></svg> Sobre mim</p>
+          <h2 class="p-h2">Prazer, eu sou a <em>Duda</em></h2>
+          <p>Leio tarot porque acredito que ninguém precisa atravessar sozinho as perguntas difíceis. A leitura não entrega destinos fechados: ela devolve o que a pressa e o medo esconderam.</p>
+          <div class="s-valores">
+            <div class="s-valor"><svg><use href="#estrela"/></svg><b>Escuta</b><span>Você fala, eu escuto. As cartas vêm depois.</span></div>
+            <div class="s-valor"><svg><use href="#estrela"/></svg><b>Sem julgamento</b><span>Nem previsões assustadoras, nem sermão.</span></div>
+            <div class="s-valor"><svg><use href="#estrela"/></svg><b>Sigilo</b><span>O que você me conta fica entre nós.</span></div>
+          </div>
+        </div>
+        <div class="p-arco"><div class="p-arco-in"><img class="retrato" src="../fotos/duda-retrato.jpg" alt=""></div></div>
+      </div></div>
+    </div>
+
+    <div class="var" data-v="C" data-titulo="Cartão sobreposto" data-desc="<b>C · Cartão sobreposto:</b> foto grande retangular com o texto num cartão por cima, avançando sobre ela. Moderno, com cara de revista.">
+      <div class="var-rotulo">Opção C · Cartão sobreposto</div>
+      <div class="p-sec s-c"><div class="p-c">
+        <div class="foto"><img src="../fotos/duda-retrato.jpg" alt=""></div>
+        <div class="cartao s-txt">
+          <p class="p-eyebrow"><svg><use href="#estrela"/></svg> Sobre mim</p>
+          <h2 class="p-h2">Prazer, eu sou a <em>Duda</em></h2>
+          <p>Leio tarot porque acredito que ninguém precisa atravessar sozinho as perguntas difíceis. Aquelas que a gente adia e não sabe bem para quem levar.</p>
+          <p>A leitura não entrega destinos fechados. Ela devolve o que você já sabia, o que está pesando de verdade e o que ainda depende de uma escolha sua.</p>
+          <p class="s-ass">Duda Cauvila</p>
+        </div>
+      </div></div>
+    </div>
+
+  </div></div>
+</section>
+
+<!-- ================= LIVES ================= -->
+<section class="bloco" data-bloco="lives" data-nome="Lives no TikTok">
+  <div class="palco-moldura"><div class="palco">
+
+    <div class="var" data-v="atual" data-titulo="Atual" data-desc="<b>Atual:</b> caixa com texto e botão à esquerda, agenda dos três dias à direita.">
+      <div class="var-rotulo">Atual</div>
+      <div class="p-sec l-atual"><div class="p-c"><div class="l-caixa">
+        <div>
+          <p class="p-eyebrow"><span class="p-ao-vivo"></span> Ao vivo no TikTok</p>
+          <h2 class="p-h2">Vem puxar uma carta <em>comigo</em></h2>
+          <p class="p-lead">Três encontros por semana, sempre às 18h. No fim de cada live eu conto as vagas de atendimento da semana.</p>
+          <div class="p-acoes"><span class="p-btn"><svg><use href="#i-tiktok"/></svg> Seguir no TikTok</span></div>
+        </div>
+        <ul class="l-agenda">
+          <li><span class="l-dia">Segunda</span><span class="l-tema">Energia da semana</span><span class="l-hora">18h</span></li>
+          <li><span class="l-dia">Quarta</span><span class="l-tema">Perguntas ao vivo</span><span class="l-hora">18h</span></li>
+          <li><span class="l-dia">Sexta</span><span class="l-tema">Perguntas ao vivo</span><span class="l-hora">18h</span></li>
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="var" data-v="A" data-titulo="Semana" data-desc="<b>A · Semana:</b> a semana inteira desenhada, com segunda, quarta e sexta acesas. Dá para entender a rotina num relance.">
+      <div class="var-rotulo">Opção A · Semana</div>
+      <div class="p-sec l-a"><div class="p-c p-centro">
+        <p class="p-eyebrow"><span class="p-ao-vivo"></span> Ao vivo no TikTok</p>
+        <h2 class="p-h2">Vem puxar uma carta <em>comigo</em></h2>
+        <div class="semana">
+          <div class="d on"><b>Seg</b><span class="h">18h</span><span class="tm">Energia da semana</span><span class="p-ao-vivo"></span></div>
+          <div class="d"><b>Ter</b></div>
+          <div class="d on"><b>Qua</b><span class="h">18h</span><span class="tm">Perguntas ao vivo</span><span class="p-ao-vivo"></span></div>
+          <div class="d"><b>Qui</b></div>
+          <div class="d on"><b>Sex</b><span class="h">18h</span><span class="tm">Perguntas ao vivo</span><span class="p-ao-vivo"></span></div>
+          <div class="d"><b>Sáb</b></div>
+          <div class="d"><b>Dom</b></div>
+        </div>
+        <p class="p-suave" style="margin:0 0 26px">No fim de cada live eu conto as vagas de atendimento da semana.</p>
+        <span class="p-btn"><svg><use href="#i-tiktok"/></svg> Seguir @almaserenabyduda</span>
+      </div></div>
+    </div>
+
+    <div class="var" data-v="B" data-titulo="Celular" data-desc="<b>B · Celular:</b> um celular mostrando você ao vivo, ao lado do texto e da agenda. Deixa claro que é live e é bem convidativo.">
+      <div class="var-rotulo">Opção B · Celular</div>
+      <div class="p-sec l-b"><div class="p-c">
+        <div>
+          <p class="p-eyebrow"><span class="p-ao-vivo"></span> Ao vivo no TikTok</p>
+          <h2 class="p-h2">Vem puxar uma carta <em>comigo</em></h2>
+          <p class="p-lead">Três encontros por semana, sempre às 18h. No fim de cada live eu conto as vagas de atendimento da semana.</p>
+          <ul class="l-agenda" style="margin-top:28px">
+            <li><span class="l-dia">Segunda</span><span class="l-tema">Energia da semana</span><span class="l-hora">18h</span></li>
+            <li><span class="l-dia">Qua e Sex</span><span class="l-tema">Perguntas ao vivo</span><span class="l-hora">18h</span></li>
+          </ul>
+          <div class="p-acoes"><span class="p-btn"><svg><use href="#i-tiktok"/></svg> Seguir no TikTok</span></div>
+        </div>
+        <div class="l-cel"><div class="l-tela">
+          <img src="../fotos/duda-cartas.jpg" alt="">
+          <div class="topo"><span class="badge">AO VIVO</span> @almaserenabyduda</div>
+          <div class="base"><b>Perguntas ao vivo</b><span>quarta · 18h</span><span class="msg">deixa sua pergunta aqui ✨</span></div>
+        </div></div>
+      </div></div>
+    </div>
+
+    <div class="var" data-v="C" data-titulo="Faixa compacta" data-desc="<b>C · Faixa compacta:</b> uma faixa só, discreta, com dias, horário e botão. Ocupa pouco espaço e deixa o foco nos atendimentos.">
+      <div class="var-rotulo">Opção C · Faixa compacta</div>
+      <div class="p-sec l-c"><div class="p-c">
+        <div class="fx">
+          <div class="fx-txt"><span class="p-ao-vivo"></span><h2 class="p-h3">Ao vivo no TikTok</h2><span>segunda, quarta e sexta · 18h</span></div>
+          <span class="p-btn"><svg><use href="#i-tiktok"/></svg> Seguir</span>
+        </div>
+        <div class="temas"><span><b>Seg</b> Energia da semana</span><span><b>Qua</b> Perguntas ao vivo</span><span><b>Sex</b> Perguntas ao vivo</span></div>
+      </div></div>
+    </div>
+
+  </div></div>
+</section>
+
+<!-- ================= DÚVIDAS ================= -->
+<section class="bloco" data-bloco="duvidas" data-nome="Dúvidas">
+  <div class="palco-moldura"><div class="palco">
+    <div class="var" data-v="atual" data-titulo="Atual" data-desc="<b>Atual:</b> lista centralizada que abre ao clicar (clique numa pergunta para testar)."><div class="var-rotulo">Atual</div><div class="p-sec p-faixa"><div class="p-c" id="d-atual"></div></div></div>
+    <div class="var" data-v="A" data-titulo="Duas colunas" data-desc="<b>A · Duas colunas:</b> título e um botão “não achou sua dúvida? me chama” à esquerda, perguntas à direita."><div class="var-rotulo">Opção A · Duas colunas</div><div class="p-sec p-faixa d-a"><div class="p-c" id="d-a"></div></div></div>
+    <div class="var" data-v="B" data-titulo="Tudo aberto" data-desc="<b>B · Tudo aberto:</b> perguntas e respostas visíveis em cartões, sem precisar clicar. Mais fácil de ler de uma vez."><div class="var-rotulo">Opção B · Tudo aberto</div><div class="p-sec p-faixa d-b"><div class="p-c" id="d-b"></div></div></div>
+    <div class="var" data-v="C" data-titulo="Conversa" data-desc="<b>C · Conversa:</b> as dúvidas aparecem como uma conversa entre a cliente e você, com a sua foto. Acolhedor e próximo, lembra o WhatsApp."><div class="var-rotulo">Opção C · Conversa</div><div class="p-sec p-faixa d-c"><div class="p-c" id="d-c"></div></div></div>
+  </div></div>
+</section>
+
+<!-- ================= CONVITE FINAL ================= -->
+<section class="bloco" data-bloco="convite" data-nome="Convite final">
+  <div class="palco-moldura"><div class="palco">
+
+    <div class="var" data-v="atual" data-titulo="Atual" data-desc="<b>Atual:</b> estrela, frase grande centralizada e dois botões.">
+      <div class="var-rotulo">Atual</div>
+      <div class="p-sec v-atual"><div class="p-c p-centro">
+        <svg class="estrela-g"><use href="#estrela"/></svg>
+        <h2 class="p-h2">A pergunta que você adia merece uma <em>mesa</em>.</h2>
+        <p class="p-lead">Me escreve contando em duas linhas o que está acontecendo. Eu respondo pessoalmente e a gente encontra o melhor horário.</p>
+        <div class="p-acoes"><span class="p-btn"><svg><use href="#i-zap"/></svg> Falar com a Duda</span><span class="p-btn2"><svg><use href="#i-insta"/></svg> Ver o Instagram</span></div>
+      </div></div>
+    </div>
+
+    <div class="var" data-v="A" data-titulo="Com foto" data-desc="<b>A · Com foto:</b> cartão com a sua foto ao lado do convite. Termina o site com o seu rosto, mais pessoal.">
+      <div class="var-rotulo">Opção A · Com foto</div>
+      <div class="p-sec v-a"><div class="p-c"><div class="cartao">
+        <div class="p-arco"><div class="p-arco-in"><img src="../fotos/duda-cartas.jpg" alt=""></div></div>
+        <div>
+          <p class="p-eyebrow"><svg><use href="#estrela"/></svg> Vamos conversar</p>
+          <h2 class="p-h2">A pergunta que você adia merece uma <em>mesa</em>.</h2>
+          <p class="p-lead">Me escreve contando em duas linhas o que está acontecendo. Eu respondo pessoalmente e a gente encontra o melhor horário.</p>
+          <div class="p-acoes"><span class="p-btn"><svg><use href="#i-zap"/></svg> Falar com a Duda</span><span class="p-btn2"><svg><use href="#i-insta"/></svg> Instagram</span></div>
+        </div>
+      </div></div></div>
+    </div>
+
+    <div class="var" data-v="B" data-titulo="Faixa na cor" data-desc="<b>B · Faixa na cor de destaque:</b> fundo inteiro na cor de destaque com texto escuro. Chama muita atenção e marca bem o fim da página.">
+      <div class="var-rotulo">Opção B · Faixa na cor de destaque</div>
+      <div class="p-sec v-b"><div class="p-c p-centro">
+        <svg class="estrela-g"><use href="#estrela"/></svg>
+        <h2 class="p-h2">A pergunta que você adia merece uma <em>mesa</em>.</h2>
+        <p class="p-lead">Me escreve contando em duas linhas o que está acontecendo. Eu respondo pessoalmente e a gente encontra o melhor horário.</p>
+        <div class="p-acoes"><span class="p-btn"><svg><use href="#i-zap"/></svg> Falar com a Duda</span><span class="p-btn2"><svg><use href="#i-insta"/></svg> Ver o Instagram</span></div>
+      </div></div>
+    </div>
+
+    <div class="var" data-v="C" data-titulo="Carta tirada" data-desc="<b>C · Carta tirada:</b> o convite dentro de uma carta de tarot no centro da tela, como se fosse a carta que saiu para você.">
+      <div class="var-rotulo">Opção C · Carta tirada</div>
+      <div class="p-sec v-c"><div class="p-c">
+        <div class="carta">
+          <svg class="estrela-g" style="position:relative"><use href="#estrela"/></svg>
+          <h2 class="p-h2" style="position:relative">A pergunta que você adia merece uma <em>mesa</em>.</h2>
+          <p class="p-lead" style="position:relative">Me escreve contando em duas linhas o que está acontecendo. Eu respondo pessoalmente.</p>
+          <div class="p-acoes"><span class="p-btn"><svg><use href="#i-zap"/></svg> Falar com a Duda</span><span class="p-btn2"><svg><use href="#i-insta"/></svg> Instagram</span></div>
+          <div class="num-carta">— a sua carta —</div>
+        </div>
+      </div></div>
+    </div>
+
+  </div></div>
+</section>
+
+<!-- ================= RESUMO ================= -->
+<section class="resumo" id="resumo">
+  <div class="resumo-caixa">
+    <h3>★ Minhas escolhas</h3>
+    <p>Tudo fica salvo neste navegador. Quando terminar, clique em <b>Copiar</b> e cole na conversa com o Claude.</p>
+    <pre id="resumo-texto"></pre>
+    <button class="botao-claro" id="copiar">Copiar escolhas</button><button class="botao-claro" id="limpar">Recomeçar</button>
+  </div>
+</section>
+
+<a class="progresso" id="progresso" href="#resumo"><span class="txt">0 de 7 escolhidas</span><span class="barra-p"><i></i></span><span class="ir">Ver resumo</span></a>
+
+<script>
+/* ---------------- dados ---------------- */
+var SERVICOS = [
+  { n: 'I',   nome: '1 Pergunta',            pq: 'tem uma dúvida pontual e quer uma resposta direta.', preco: 50,  ic: 'c1' },
+  { n: 'II',  nome: '3 Perguntas',           pq: 'quer entender melhor uma situação, olhando por três ângulos.', preco: 100, ic: 'c3' },
+  { n: 'III', nome: 'Consulta de 1 Hora',    pq: 'deseja olhar para mais de uma área da vida e quer tempo para conversar com calma. Você traz o tema, eu conduzo.', preco: 150, ic: 'ampulheta' },
+  { n: 'IV',  nome: 'Leitura Personalizada', pq: 'está vivendo algo específico e quer respostas claras. Eu monto um conjunto de perguntas sob medida para a sua situação.', preco: 200, ic: 'pers' },
+  { n: 'V',   nome: 'Mapa 2027',             pq: 'quer começar o ano sabendo, mês a mês, o que pede atenção e o que vem de bom.', preco: 350, ic: 'mapa', dest: true },
+  { n: 'VI',  nome: 'Reiki',                 pq: 'precisa equilibrar a energia e acalmar o corpo.', preco: 100, ic: 'reiki' }
+];
+var DUVIDAS = [
+  ['Preciso saber o que perguntar?', 'Não. Não conseguir formular a pergunta é justamente um bom motivo para sentar. A gente chega nela junto, durante a leitura.'],
+  ['O tarot prevê o futuro?', 'O tarot mostra tendências do que já está em movimento, não um destino fixo. O que você faz com o que aparece continua sendo escolha sua.'],
+  ['Como funciona o atendimento online?', 'Por chamada de vídeo, de qualquer lugar do Brasil. Você só precisa de um lugar tranquilo e de uma boa conexão.'],
+  ['Como eu agendo?', 'É só me mandar uma mensagem pelo botão “Agendar”. Você me conta o que está vivendo e a gente escolhe o atendimento e o horário juntas.'],
+  ['O que conversamos fica entre nós?', 'Sim, sempre, sem exceção. Nada do que você me contar vira conteúdo de rede social nem é comentado com outra pessoa.'],
+  ['Tarot e Reiki substituem terapia?', 'Não. Eles caminham junto com o acompanhamento médico e psicológico, nunca no lugar dele.']
+];
+var ICONES = {
+  c1: '<rect x="23" y="12" width="28" height="44" rx="3"/><path d="M37 26c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7Z"/>',
+  c3: '<rect x="12" y="18" width="22" height="36" rx="3" transform="rotate(-14 23 36)"/><rect x="26" y="14" width="22" height="36" rx="3"/><rect x="40" y="18" width="22" height="36" rx="3" transform="rotate(14 51 36)"/>',
+  ampulheta: '<path d="M24 12h26M24 62h26M27 12c0 12 20 14 20 25S27 50 27 62M47 12c0 12-20 14-20 25s20 13 20 25"/><path d="M31 56h12"/>',
+  pers: '<rect x="20" y="10" width="34" height="54" rx="4"/><rect x="25" y="15" width="24" height="44" rx="2" stroke-dasharray="2 3"/><path d="M37 25c.8 6 3.5 8.7 9.5 9.5-6 .8-8.7 3.5-9.5 9.5-.8-6-3.5-8.7-9.5-9.5 6-.8 8.7-3.5 9.5-9.5Z"/>',
+  mapa: '<circle cx="37" cy="37" r="24"/><circle cx="37" cy="37" r="15" stroke-dasharray="2 4"/><path d="M37 8v6M37 60v6M8 37h6M60 37h6"/><path d="M41 29a8 8 0 1 0 5 11 6.5 6.5 0 1 1-5-11Z"/>',
+  reiki: '<circle cx="37" cy="37" r="6"/><circle cx="37" cy="37" r="14"/><circle cx="37" cy="37" r="24" stroke-dasharray="1.5 4"/><path d="M37 5v6M37 63v6M5 37h6M63 37h6"/>'
+};
+function icone(k) { return '<svg class="icone" viewBox="0 0 74 74" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' + ICONES[k] + '</svg>'; }
+var SETA = '<svg><use href="#seta"/></svg>';
+var EST = '<svg><use href="#estrela"/></svg>';
+var CAB_A = '<div class="p-cab p-centro"><p class="p-eyebrow">' + EST + ' Atendimentos</p><h2 class="p-h2">Escolha o formato ideal para o <em>seu momento</em></h2></div>';
+function preco(v) { return '<span class="a-preco"><small>R$</small>' + v + '</span>'; }
+
+/* atendimentos */
+document.getElementById('a-atual').innerHTML = CAB_A + '<div class="grade">' + SERVICOS.map(function (s) {
+  return '<article class="a-carta' + (s.dest ? ' dest' : '') + '">' + (s.dest ? '<span class="a-selo">Especial do ano</span>' : '') +
+    '<div class="a-num">' + s.n + '</div><h3 class="p-h3">' + s.nome + '</h3><p><em>Para quem</em> ' + s.pq + '</p>' +
+    '<div class="a-rod">' + preco(s.preco) + '<span class="a-link">Agendar ' + SETA + '</span></div></article>';
+}).join('') + '</div>';
+
+document.getElementById('a-a').innerHTML = CAB_A + '<div class="menu">' + SERVICOS.map(function (s) {
+  return '<div class="item"><div class="linha-topo"><h3 class="p-h3">' + s.nome + (s.dest ? '<span class="tag">Especial</span>' : '') + '</h3><span class="pontos"></span><span class="valor">R$ ' + s.preco + '</span></div>' +
+    '<p class="a-desc"><em>Para quem</em> ' + s.pq + '</p></div>';
+}).join('') + '</div><div class="p-acoes" style="justify-content:center"><span class="p-btn"><svg><use href="#i-zap"/></svg> Agendar pelo WhatsApp</span></div>';
+
+document.getElementById('a-b').innerHTML = CAB_A + '<div class="grade">' + SERVICOS.map(function (s) {
+  return '<article class="alta">' + (s.dest ? '<span class="a-selo">Especial do ano</span>' : '') + '<div class="a-num">' + s.n + '</div>' + icone(s.ic) +
+    '<h3 class="p-h3">' + s.nome + '</h3><p class="a-desc"><em>Para quem</em> ' + s.pq + '</p>' + preco(s.preco) + '<span class="a-link">Agendar ' + SETA + '</span></article>';
+}).join('') + '</div>';
+
+var mapa = SERVICOS[4];
+document.getElementById('a-c').innerHTML = CAB_A +
+  '<div class="banner"><div><p class="p-eyebrow">' + EST + ' Especial do ano</p><h3 class="p-h2">' + mapa.nome + '</h3><p class="p-lead" style="margin-top:14px"><span style="color:var(--acento-2)">Para quem</span> ' + mapa.pq + '</p></div>' +
+  '<div class="banner-preco">' + preco(mapa.preco) + '<span class="p-btn">Quero o meu ' + SETA + '</span></div></div>' +
+  '<div class="lista">' + SERVICOS.filter(function (s) { return !s.dest; }).map(function (s) {
+    return '<div class="mini"><h3 class="p-h3">' + s.nome + '</h3>' + preco(s.preco) + '<p class="a-desc"><em>Para quem</em> ' + s.pq + '</p></div>';
+  }).join('') + '</div>';
+
+/* dúvidas */
+var CAB_D = '<p class="p-eyebrow">' + EST + ' Dúvidas</p><h2 class="p-h2">Antes de <em>agendar</em></h2>';
+function acc() { return '<div class="d-acc">' + DUVIDAS.map(function (d, i) { return '<details' + (i === 0 ? ' open' : '') + '><summary>' + d[0] + '<svg class="d-cruz"><use href="#i-mais"/></svg></summary><p>' + d[1] + '</p></details>'; }).join('') + '</div>'; }
+document.getElementById('d-atual').innerHTML = '<div class="p-cab p-centro">' + CAB_D + '</div>' + acc();
+document.getElementById('d-a').innerHTML = '<div>' + CAB_D + '<p class="p-lead">Não encontrou a sua dúvida? Me chama que eu respondo pessoalmente.</p><div class="p-acoes"><span class="p-btn"><svg><use href="#i-zap"/></svg> Perguntar para a Duda</span></div></div>' + acc();
+document.getElementById('d-b').innerHTML = '<div class="p-cab p-centro">' + CAB_D + '</div><div class="grade">' + DUVIDAS.map(function (d) { return '<div class="q"><h3 class="p-h3">' + EST + d[0] + '</h3><p>' + d[1] + '</p></div>'; }).join('') + '</div>';
+document.getElementById('d-c').innerHTML = '<div class="p-cab p-centro">' + CAB_D + '</div><div class="chat">' + DUVIDAS.map(function (d) {
+  return '<div class="b cli">' + d[0] + '</div><div class="lado"><img src="../fotos/duda-cartas.jpg" alt=""><div class="b duda"><small>Duda</small>' + d[1] + '</div></div>';
+}).join('') + '</div>';
+
+/* ---------------- paletas ---------------- */
+var PALETAS = {
+  atual:    { nome: 'Noite & Champanhe (atual)', noite: '#0D0B1E', noite2: '#151230', texto: '#EEE8F6', acento: '#D9B97A', acento2: '#B7A4F2', sobre: '#0D0B1E' },
+  ametista: { nome: 'Ametista & Rosé',           noite: '#160D1F', noite2: '#21142E', texto: '#F4EAF2', acento: '#E8B4A0', acento2: '#C59BEA', sobre: '#160D1F' },
+  floresta: { nome: 'Floresta Lunar',            noite: '#0B1716', noite2: '#12211F', texto: '#E9EFE8', acento: '#CDB67F', acento2: '#8FC1AE', sobre: '#0B1716' },
+  aurora:   { nome: 'Aurora (clara)',            noite: '#F5F1F8', noite2: '#ECE5F2', texto: '#221A36', acento: '#8A6A2E', acento2: '#7D63C9', sobre: '#FFFFFF' }
+};
+var CAMPOS = [['noite', 'Fundo'], ['noite2', 'Fundo das faixas e cartões'], ['texto', 'Texto'], ['acento', 'Destaque (botões, preços)'], ['acento2', 'Segundo destaque']];
+
+var salvo = {};
+try { salvo = JSON.parse(localStorage.getItem('estudio-alma') || '{}') || {}; } catch (e) { salvo = {}; }
+salvo.escolhas = salvo.escolhas || {};
+salvo.notas = salvo.notas || {};
+function salvar() { try { localStorage.setItem('estudio-alma', JSON.stringify(salvo)); } catch (e) {} montarResumo(); }
+
+function luminancia(hex) {
+  var c = hex.replace('#', ''); var r = parseInt(c.substr(0, 2), 16) / 255, g = parseInt(c.substr(2, 2), 16) / 255, b = parseInt(c.substr(4, 2), 16) / 255;
+  [r, g, b] = [r, g, b].map(function (v) { return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+  return .2126 * r + .7152 * g + .0722 * b;
+}
+function aplicar(p) {
+  var s = document.documentElement.style;
+  s.setProperty('--noite', p.noite); s.setProperty('--noite-2', p.noite2); s.setProperty('--texto', p.texto);
+  s.setProperty('--acento', p.acento); s.setProperty('--acento-2', p.acento2);
+  s.setProperty('--sobre-acento', p.sobre || (luminancia(p.acento) > .4 ? p.noite : '#FFFFFF'));
+  CAMPOS.forEach(function (c) { var i = document.getElementById('cor-' + c[0]); if (i) { i.value = p[c[0]]; i.nextElementSibling && 0; document.getElementById('hex-' + c[0]).textContent = p[c[0]].toUpperCase(); } });
+}
+var areaPaletas = document.getElementById('paletas');
+Object.keys(PALETAS).forEach(function (k) {
+  var p = PALETAS[k], b = document.createElement('button');
+  b.className = 'chip'; b.dataset.paleta = k; b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = '<span class="amostras"><i style="background:' + p.noite + '"></i><i style="background:' + p.noite2 + '"></i><i style="background:' + p.acento + '"></i><i style="background:' + p.acento2 + '"></i></span>' + p.nome.replace(' (atual)', '');
+  b.title = p.nome;
+  b.onclick = function () { salvo.paleta = k; delete salvo.custom; marcarPaleta(); aplicar(p); salvar(); };
+  areaPaletas.appendChild(b);
+});
+function marcarPaleta() { document.querySelectorAll('[data-paleta]').forEach(function (b) { b.setAttribute('aria-pressed', String(!salvo.custom && b.dataset.paleta === (salvo.paleta || 'atual'))); }); }
+
+var painel = document.getElementById('painel-cores');
+painel.innerHTML = CAMPOS.map(function (c) { return '<label class="cor-linha"><span>' + c[1] + '</span><code id="hex-' + c[0] + '"></code><input type="color" id="cor-' + c[0] + '"></label>'; }).join('') +
+  '<p class="dica">Mexa à vontade: vale como “Personalizada” no resumo. Para voltar, clique numa paleta pronta.</p>';
+CAMPOS.forEach(function (c) {
+  document.getElementById('cor-' + c[0]).addEventListener('input', function () {
+    var base = salvo.custom || Object.assign({}, PALETAS[salvo.paleta || 'atual']);
+    base[c[0]] = this.value; delete base.sobre; base.nome = 'Personalizada';
+    salvo.custom = base; marcarPaleta(); aplicar(base); salvar();
+  });
+});
+var boxPers = document.getElementById('personalizar');
+document.getElementById('btn-personalizar').onclick = function (e) { e.stopPropagation(); var a = boxPers.classList.toggle('aberto'); this.setAttribute('aria-expanded', a); };
+document.addEventListener('click', function (e) { if (!boxPers.contains(e.target)) boxPers.classList.remove('aberto'); });
+
+/* ---------------- tela / modo ---------------- */
+function grupoToggle(attr, fn) {
+  document.querySelectorAll('[data-' + attr + ']').forEach(function (b) {
+    b.onclick = function () { document.querySelectorAll('[data-' + attr + ']').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); fn(b.dataset[attr]); };
+  });
+}
+grupoToggle('tela', function (v) { document.body.classList.toggle('celular', v === 'cel'); escalar(); });
+
+/* miniaturas: renderizam o site em tamanho real e encolhem para caber */
+function escalar() {
+  var cel = document.body.classList.contains('celular');
+  var base = cel ? 390 : 1200, alto = cel ? 780 : 820;
+  document.querySelectorAll('.mini').forEach(function (m) {
+    var s = m.clientWidth / base, p = m.firstElementChild;
+    p.style.width = base + 'px';
+    p.style.transform = 'scale(' + s + ')';
+    m.style.height = Math.round(alto * s) + 'px';
+  });
+}
+window.addEventListener('resize', escalar);
+
+/* ---------------- blocos ---------------- */
+var indice = document.getElementById('indice');
+var TOTAL = document.querySelectorAll('.bloco').length;
+document.querySelectorAll('.bloco').forEach(function (bloco) {
+  var id = bloco.dataset.bloco, vars = bloco.querySelectorAll('.var');
+  bloco.id = 'b-' + id;
+  var cab = document.createElement('div'); cab.className = 'bloco-cab';
+  cab.innerHTML = '<h3>' + bloco.dataset.nome + ' <small>clique na sua preferida</small></h3>';
+  var galeria = document.createElement('div'); galeria.className = 'galeria';
+  var vendo = document.createElement('p'); vendo.className = 'vendo-rotulo';
+  var moldura = bloco.querySelector('.palco-moldura');
+  bloco.insertBefore(cab, moldura); bloco.insertBefore(galeria, moldura); bloco.insertBefore(vendo, moldura);
+
+  var nomeDe = function (v) { return v.dataset.v === 'atual' ? 'Atual' : 'Opção ' + v.dataset.v + ' · ' + v.dataset.titulo; };
+  vars.forEach(function (v) {
+    var card = document.createElement('div');
+    card.className = 'opcao'; card.dataset.v = v.dataset.v; card.tabIndex = 0; card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', 'Escolher ' + nomeDe(v));
+    var clone = v.cloneNode(true); clone.classList.add('ativa'); clone.removeAttribute('data-desc');
+    var r = clone.querySelector('.var-rotulo'); if (r) r.remove();
+    card.innerHTML = '<span class="selo-escolha">★ Escolhida</span><span class="dica-clique">Clique para escolher</span><div class="mini"><div class="palco palco-mini"></div></div>' +
+      '<div class="opcao-txt"><b>' + nomeDe(v) + '</b><span>' + v.dataset.desc.replace(/<b>.*?<\/b>\s*/, '') + '</span></div>';
+    card.querySelector('.palco-mini').appendChild(clone);
+    var escolher = function () { salvo.escolhas[id] = v.dataset.v; salvar(); mostrar(v.dataset.v); };
+    card.addEventListener('click', escolher);
+    card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); escolher(); } });
+    galeria.appendChild(card);
+  });
+
+  function mostrar(k) {
+    vars.forEach(function (v) { v.classList.toggle('ativa', v.dataset.v === k); });
+    galeria.querySelectorAll('.opcao').forEach(function (c) {
+      c.classList.toggle('escolhida', salvo.escolhas[id] === c.dataset.v);
+      c.classList.toggle('vendo', c.dataset.v === k);
+    });
+    var v = bloco.querySelector('.var[data-v="' + k + '"]');
+    if (salvo.escolhas[id]) {
+      vendo.innerHTML = '<span>★ Você escolheu: <b>' + nomeDe(v) + '</b>. Veja em tamanho real abaixo.</span>';
+      var des = document.createElement('button'); des.className = 'desmarcar'; des.textContent = 'desmarcar';
+      des.onclick = function () { delete salvo.escolhas[id]; salvar(); mostrar(k); };
+      vendo.appendChild(des);
+    } else {
+      vendo.innerHTML = '<span>Mostrando em tamanho real: <b>' + nomeDe(v) + '</b> (ainda não escolhida)</span>';
+    }
+    var link = indice.querySelector('[href="#b-' + id + '"]'); if (link) link.classList.toggle('feito', !!salvo.escolhas[id]);
+    atualizarProgresso();
+  }
+  var nota = document.createElement('textarea'); nota.className = 'nota'; nota.placeholder = 'Observações sobre “' + bloco.dataset.nome + '” (ex.: gostei da A, mas com a foto maior)';
+  nota.value = salvo.notas[id] || '';
+  nota.addEventListener('input', function () { salvo.notas[id] = this.value; salvar(); });
+  bloco.appendChild(nota);
+  var a = document.createElement('a'); a.href = '#b-' + id; a.textContent = bloco.dataset.nome; indice.appendChild(a);
+  mostrar(salvo.escolhas[id] || 'atual');
+});
+
+/* ---------------- progresso ---------------- */
+function atualizarProgresso() {
+  var n = Object.keys(salvo.escolhas).length;
+  var el = document.getElementById('progresso');
+  if (!el) return;
+  el.querySelector('.txt').textContent = n + ' de ' + TOTAL + ' escolhidas';
+  el.querySelector('.barra-p i').style.width = (n / TOTAL * 100) + '%';
+  el.querySelector('.ir').textContent = n === TOTAL ? 'Copiar resumo ✓' : 'Ver resumo';
+}
+
+/* ---------------- resumo ---------------- */
+function montarResumo() {
+  var p = salvo.custom || PALETAS[salvo.paleta || 'atual'];
+  var linhas = ['Escolhas do Estúdio · Alma Serena', '', 'Cores: ' + p.nome + (salvo.custom ? ' (fundo ' + p.noite + ', faixas ' + p.noite2 + ', texto ' + p.texto + ', destaque ' + p.acento + ', 2º destaque ' + p.acento2 + ')' : ''), ''];
+  document.querySelectorAll('.bloco').forEach(function (b) {
+    var id = b.dataset.bloco, esc = salvo.escolhas[id], txt;
+    if (!esc) txt = '(ainda não escolhi)';
+    else if (esc === 'atual') txt = 'Manter a atual';
+    else txt = 'Opção ' + esc + ' · ' + b.querySelector('.var[data-v="' + esc + '"]').dataset.titulo;
+    linhas.push('• ' + b.dataset.nome + ': ' + txt);
+    if (salvo.notas[id]) linhas.push('   obs.: ' + salvo.notas[id].trim());
+  });
+  document.getElementById('resumo-texto').textContent = linhas.join('\n');
+}
+document.getElementById('copiar').onclick = function () {
+  var t = document.getElementById('resumo-texto').textContent, btn = this;
+  function ok() { btn.textContent = 'Copiado ✓'; setTimeout(function () { btn.textContent = 'Copiar escolhas'; }, 1800); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { selecionar(); });
+  else selecionar();
+  function selecionar() { var r = document.createRange(); r.selectNodeContents(document.getElementById('resumo-texto')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); ok(); } catch (e) {} }
+};
+document.getElementById('limpar').onclick = function () {
+  if (!confirm('Apagar todas as escolhas e observações?')) return;
+  salvo = { escolhas: {}, notas: {} }; salvar(); location.reload();
+};
+
+/* iniciar */
+marcarPaleta();
+aplicar(salvo.custom || PALETAS[salvo.paleta || 'atual']);
+montarResumo();
+
+/* atalhos por endereço (para testes): ?modo=todas&tela=cel&paleta=aurora */
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('tela') === 'cel') document.querySelector('[data-tela="cel"]').click();
+  if (q.get('paleta') && PALETAS[q.get('paleta')]) aplicar(PALETAS[q.get('paleta')]);
+  if (q.get('demo')) document.querySelector('#b-topo .opcao[data-v="B"]').click();
+})();
+
+escalar();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(escalar);
+window.addEventListener('load', escalar);
+</script>
+</body>
+</html>
